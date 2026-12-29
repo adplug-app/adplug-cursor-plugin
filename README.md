@@ -1,6 +1,6 @@
 # AdPlug for Grok Bot, Cursor and Gemini CLI
 
-AdPlug is a hosted MCP server that safely connects Google Ads, Meta Ads, LinkedIn Ads and Microsoft Ads to Grok Bot and Cursor.
+AdPlug is a hosted MCP server that safely connects Google Ads, Meta Ads, LinkedIn Ads, Microsoft Ads and Reddit Ads to Grok Bot, Cursor and Gemini CLI.
 
 Your agent can check campaigns, flag what needs attention and, on a paid plan, make the changes you approve.
 
@@ -61,8 +61,8 @@ Gemini CLI uses two files from this repo: `gemini-extension.json`, which has the
 
 ## What you need
 
-- An AdPlug account. The free plan connects one ad platform, comes with a monthly request limit and is view only: your agent can read your accounts and preview changes, but not apply them. A paid plan connects all four and lets the agent make changes: see [adplug.app/pricing](https://adplug.app/pricing).
-- Your ad accounts connected once in AdPlug, at [adplug.app/dashboard/connections](https://adplug.app/dashboard/connections), each with the platform's own sign-in (Google, Meta, LinkedIn or Microsoft).
+- An AdPlug account. The free plan connects one ad platform and is view only: your agent can read your accounts and preview changes, but not apply them. A paid plan connects all five and lets the agent make changes: see [adplug.app/pricing](https://adplug.app/pricing).
+- Your ad accounts connected once in AdPlug, at [adplug.app/dashboard/connections](https://adplug.app/dashboard/connections), each with the platform's own sign-in (Google, Meta, LinkedIn, Microsoft or Reddit).
 
 There's no API key or client ID to set up. Sign-in is OAuth 2.1 with dynamic client registration and PKCE.
 
@@ -90,6 +90,11 @@ Ask in plain words and the agent pulls the numbers itself (no exports, no CSVs, 
 - **Reads:** reports by account, campaign, ad group, ad, keyword, search query, location, and age and gender. Professional demographics (LinkedIn company, industry and job function), share of voice (auction insights), audience, conversion and change history reports. Campaigns, ad groups, ads, keywords, budgets, negative keyword lists, audiences, UET tags, conversion goals, Microsoft's recommendations and its scheduled Google Ads imports. Keyword research and bulk download.
 - **Changes:** around 90 change operations, including appealing disapproved ads, plus bulk upload.
 
+### Reddit Ads
+
+- **Reads:** reports by account, campaign, ad group, ad, community, keyword, interest, country, placement, device, gender and language. Daily, hourly, conversion and video reports. Campaigns, ad groups, ads (with rejection reasons), posts, audiences, pixels, lead forms, catalogues and change history. Community and keyword suggestions, audience estimates and suggested bids. A delivery check for when ads aren't spending or conversions stop.
+- **Changes:** create and edit campaigns, ad groups and ads. Create the posts your ads promote. Block communities or keywords that waste spend. Build a whole campaign in one go.
+
 `adplug_get_status` tells the agent which platforms you've connected and what your plan allows.
 
 AdPlug's HubSpot and Google Search Console connectors aren't part of this plugin. They have their own addresses (`https://api.adplug.app/mcp/hubspot` and `https://api.adplug.app/mcp/google-search-console`), and you set them up from your AdPlug dashboard.
@@ -107,10 +112,11 @@ AdPlug's HubSpot and Google Search Console connectors aren't part of this plugin
 Most of AdPlug's change tools come in pairs: a preview, which shows the exact change without making it, and an execute, which makes it.
 
 - **Google Ads:** AdPlug's server refuses a change that wasn't previewed first. The execute tool needs the preview's ID.
-- **Meta Ads, LinkedIn Ads and Microsoft Ads:** the execute tool takes the same change as the preview, and AdPlug's tool descriptions tell the agent to preview first (the Meta Ads ones also tell it to wait until you've confirmed). That's an instruction to the agent, not a block on the server.
+- **Meta Ads, LinkedIn Ads, Microsoft Ads and Reddit Ads:** the execute tool takes the same change as the preview, and AdPlug's tool descriptions tell the agent to preview first (the Meta Ads and Reddit Ads ones also tell it to wait until you've confirmed). That's an instruction to the agent, not a block on the server.
 - **Two tools have no preview step:** Microsoft Ads bulk upload, whose description tells the agent to show you the file first, and LinkedIn's Conversions API upload, which sends conversion events.
 - New campaigns start paused (as drafts on LinkedIn Ads), and so do most new ads. On Google Ads, a new Dynamic Search Ad or Shopping product ad starts enabled unless the agent sets it to paused.
 - On Meta Ads, AdPlug's server creates every new campaign, ad set and ad paused, whatever the agent asks for. Each one spends nothing until it's switched on.
+- On Reddit Ads, new campaigns, ad groups and ads start paused unless you ask for them to be active.
 - On the free plan, the change tools refuse to apply anything.
 - On Max and Agency plans, a team owner can set a teammate to View only for any platform. AdPlug then hides and blocks that platform's change tools for that teammate.
 - Grok Bot and Cursor can also ask you before a tool runs, depending on your settings.
