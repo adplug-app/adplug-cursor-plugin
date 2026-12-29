@@ -1,0 +1,12 @@
+{
+  "name": "adplug",
+  "version": "1.0.0",
+  "description": "Manage and optimise Google Ads, Meta Ads, LinkedIn Ads, Microsoft Ads and Reddit Ads from one chat. Compare results, find wasted spend, see why ads aren't delivering and make campaign changes.",
+  "mcpServers": {
+    "adplug": {
+      "type": "http",
+      "url": "https://api.adplug.app/mcp"
+    }
+  },
+  "contextFileName": "GEMINI.md"
+}
